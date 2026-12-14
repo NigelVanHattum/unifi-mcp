@@ -27,6 +27,8 @@ _BROADCAST_PROPS = {
     "clientIsolationEnabled":             {"type": "boolean"},
     "hideName":                           {"type": "boolean"},
     "uapsdEnabled":                       {"type": "boolean"},
+    "channel2gLockedTo6":                 {"type": "boolean", "description": "Lock the 2.4GHz channel to 6 on all broadcasting devices"},
+    "dtimPeriod2gLockedTo3":              {"type": "boolean", "description": "Lock the 2.4GHz DTIM period to 3"},
     "basicDataRateKbpsByFrequencyGHz":    {"type": "object"},
     "clientFilteringPolicy":              {"type": "object"},
     "blackoutScheduleConfiguration":      {"type": "object"},
@@ -38,12 +40,15 @@ _BROADCAST_PROPS = {
     "bssTransitionEnabled":               {"type": "boolean"},
     "advertiseDeviceName":                {"type": "boolean"},
     "dtimPeriodByFrequencyGHzOverride":   {"type": "object"},
+    "dnsAssistanceConfiguration":         {"type": "object", "description": "STANDARD only"},
+    "handoffSuggestionsConfiguration":    {"type": "object",
+                                           "description": "STANDARD only: suggest low-signal clients roam to a better AP; null = disabled"},
 }
 
 _BROADCAST_REQUIRED = [
     "siteId", "type", "name", "enabled", "securityConfiguration",
     "multicastToUnicastConversionEnabled", "clientIsolationEnabled",
-    "hideName", "uapsdEnabled",
+    "hideName", "uapsdEnabled", "channel2gLockedTo6", "dtimPeriod2gLockedTo3",
 ]
 
 TOOLS = [

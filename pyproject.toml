@@ -1,6 +1,6 @@
 [project]
 name = "unifi-network-mcp"
-version = "2.5.0"
+version = "2.6.0"
 description = "MCP server for UniFi Network API v11.1.47 — Docker-hosted, stateless Streamable HTTP and SSE"
 requires-python = ">=3.11"
 dependencies = [
