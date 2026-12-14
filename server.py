@@ -60,7 +60,7 @@ async def call_tool(
 
 mcp_server = Server(
     "unifi-network",
-    version="2.1.0",
+    version="2.6.0",
     on_list_tools=list_tools,
     on_call_tool=call_tool,
 )

@@ -294,6 +294,39 @@ class TestHotspotDispatch:
         run(hotspot, "delete_voucher", {"siteId": "s1", "voucherId": "v1"}, m)
         m.assert_called_once_with("DELETE", "/sites/s1/hotspot/vouchers/v1")
 
+    def test_list_hotspot_guests(self):
+        m = make_api_mock()
+        run(hotspot, "list_hotspot_guests", {"siteId": "s1", "limit": 50, "filter": "x"}, m)
+        m.assert_called_once_with("GET", "/sites/s1/hotspot/guests",
+                                  params={"limit": 50, "filter": "x"})
+
+    def test_get_hotspot_guest(self):
+        m = make_api_mock()
+        run(hotspot, "get_hotspot_guest", {"siteId": "s1", "guestId": "g1"}, m)
+        m.assert_called_once_with("GET", "/sites/s1/hotspot/guests/g1")
+
+    def test_end_hotspot_guest_access(self):
+        m = make_api_mock()
+        run(hotspot, "end_hotspot_guest_access", {"siteId": "s1", "guestId": "g1"}, m)
+        m.assert_called_once_with("DELETE", "/sites/s1/hotspot/guests/g1")
+
+    def test_end_hotspot_guests_access_by_filter(self):
+        m = make_api_mock()
+        run(hotspot, "end_hotspot_guests_access",
+            {"siteId": "s1", "filter": "guestDetails.roomNumber.eq('101')"}, m)
+        m.assert_called_once_with("DELETE", "/sites/s1/hotspot/guests",
+                                  params={"filter": "guestDetails.roomNumber.eq('101')"})
+
+    def test_issue_guest_personal_wifi_password(self):
+        m = make_api_mock()
+        run(hotspot, "issue_guest_personal_wifi_password", {"siteId": "s1", "guestId": "g1"}, m)
+        m.assert_called_once_with("POST", "/sites/s1/hotspot/guests/g1/personal-wifi-password")
+
+    def test_revoke_guest_personal_wifi_password(self):
+        m = make_api_mock()
+        run(hotspot, "revoke_guest_personal_wifi_password", {"siteId": "s1", "guestId": "g1"}, m)
+        m.assert_called_once_with("DELETE", "/sites/s1/hotspot/guests/g1/personal-wifi-password")
+
 
 # ---------------------------------------------------------------------------
 # Firewall
