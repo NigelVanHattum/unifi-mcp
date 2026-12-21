@@ -1,0 +1,16 @@
+# Never add tests/ — the `test` stage is COPY . . and pytest testpaths=tests, so it would exit 5.
+.git
+.github
+.gitignore
+.dockerignore
+.env
+.venv
+Dockerfile
+docker-compose.yml
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+pytest-cache-files-*/
+dist/
+build/
